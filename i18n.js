@@ -78,16 +78,16 @@ ua: {
 },
 en: {
   errTexts:'The interpretation texts could not be loaded. Check your connection and try again.',
-  htmlLang:'en', title:'KARMION — Star Calculator', kicker:'An original numerology system', brand:'Karmion',
-  loginSub:'Sign in to the Star Calculator', email:'E-mail', password:'Password', login:'Sign in', loggingIn:'Signing in…', logout:'Sign out',
+  htmlLang:'en', title:'KARMION — Star of Karmion Calculator', kicker:'An original numerology system', brand:'Karmion',
+  loginSub:'Sign in to the Star of Karmion calculator', email:'E-mail', password:'Password', login:'Sign in', loggingIn:'Signing in…', logout:'Sign out',
   loginNote:'Access is provided after payment. If you don’t have a login and password yet, write to the author of the method.',
   errLoad:'The sign-in system could not be loaded. Check your internet connection and refresh the page.',
   errEmpty:'Enter your e-mail and password.', errWrong:'Incorrect e-mail or password. If you don’t have access yet, contact the author of the method.',
   sub:'Your star of destiny calculator',
-  desc:'Enter a birth date, and the calculator will build your Karmion Star: the six Rays of personality, the karmic indicators of your past life, and a forecast by the Moon and Sun Method.',
+  desc:'Enter a birth date, and the calculator will build your Star of Karmion: the six Rays of personality, the karmic indicators of your past life, and a forecast by the Moon and Sun Method.',
   day:'Day', month:'Month', year:'Year', build:'Build the star', errYear:'Please enter a birth year between 1900 and 2100.',
-  yourStar:'Your Karmion Star', pdf:'📄 Download PDF', pdfTitle:'Karmion — reading for',
-  hKarma:'Ancestral Task, RPI and MPI', pKarma:'Karmic indicators: the month of incarnation shows your ancestral program, RPI is the inner regret carried over from a past life, and MPI is the specific mistake of a past incarnation.',
+  yourStar:'Your Star of Karmion', pdf:'📄 Download PDF', pdfTitle:'Karmion — reading for',
+  hKarma:'Month of Incarnation, RPI and MPI', pKarma:'Karmic indicators: the Month of Incarnation (MI) shows your family line task, RPI is the inner regret carried over from a past life, and MPI is the specific mistake of a past incarnation.',
   hRays:'The Six Rays of Personality', pRays:'A full interpretation of each of the six key numbers in your matrix.',
   hClass:'Classification of Energies', pClass:'If your numbers include karmic, magical or ancestral arcana, here is what they mean.',
   hCombos:'Vector Combinations', pCombos:'Significant combinations and repetitions among your six Rays.',
@@ -104,15 +104,15 @@ en: {
   balMoon:'✦ If the MOON dominates, prepare to work through inner fears and illusions. Once you become aware of them, you will gain an enormous resource.',
   age:'Age', calcProg:'Calculate the forecast', footer:'KARMION · Anastasiia Tsvirkunova (Shchetinina)',
   noDesc:'This description is being finalized.', tagKarma:'Karmic arcanum', tagMagic:'Magical arcanum', tagFamily:'Ancestral arcanum',
-  ray:'RAY', mv:'MI', sj:'RPI', opv:'MPI', task:'Ancestral Task',
+  ray:'RAY', mv:'MI', sj:'RPI', opv:'MPI', task:'Month of Incarnation (MI)',
   sjFull:'RPI — Regret of the Past Incarnation', opvFull:'MPI — Mistake of the Past Incarnation',
-  rays:['Ray 1 — Number of Consciousness','Ray 2 — Number of Character','Ray 3 — Number of Destiny','Ray 4 — Life Path Number','Ray 5 — Personal Power Core','Ray 6 — Global Vector'],
+  rays:['Ray 1 — Consciousness Number','Ray 2 — Character Number','Ray 3 — Destiny Number','Ray 4 — Life Path Number','Ray 5 — Core of Personal Power','Ray 6 — Global Vector'],
   arcanum:'Arcanum', noClass:'There are no karmic, magical or ancestral arcana among your six Rays.',
   combo:'Vector combination', noCombos:'No special combinations were found among your six Rays.',
   moonPill:'Moon · inner plane', sunPill:'Sun · outer plane', sumPill:'Theme of the year',
   sumCard:'Overall energy of the year (age {age})', moonCard:'Influence of the Moon (inner plane)', sunCard:'Influence of the Sun (outer plane / resource)',
   months:['January','February','March','April','May','June','July','August','September','October','November','December'],
-  arcana:['The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Justice','The Hermit','The Wheel of Fortune','Strength','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World','The Fool']
+  arcana:['The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Justice','The Hermit','Wheel of Fortune','Strength','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World','The Fool']
 }};
 
 let LANG = 'ru';

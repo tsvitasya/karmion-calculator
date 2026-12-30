@@ -171,7 +171,7 @@ function formatBody(text){
   let html = String(text).replace(/###\s*([^\n]+)\n?/g, '<span class="luch-subhead">$1</span>');
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*\*/g, '');
-  html = html.replace(/\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  html = html.replace(/\n\s*\n+/g, '<br><br>').replace(/(<\/span>)(<br>)+/g, '$1').replace(/\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
   return html;
 }
 
