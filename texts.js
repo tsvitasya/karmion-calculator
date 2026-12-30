@@ -2,7 +2,7 @@
 // Тексты лежат в зашифрованных файлах texts-<язык>.enc. Ключ хранится в Supabase
 // и выдаётся только после входа (таблица calc_keys, правило для authenticated).
 const READY_LANGS = ['ru'];          // языки, для которых готовы тексты
-const TEXTS_VERSION = '1';           // увеличить после замены .enc, чтобы обновился кэш
+const TEXTS_VERSION = '2';           // увеличить после замены .enc, чтобы обновился кэш
 const PACKS = {};
 let textsKey = null, textsLocked = false;
 
