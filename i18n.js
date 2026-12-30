@@ -1,6 +1,22 @@
 // ===================== КАРМИОН: ЯЗЫКИ (RU / UA / EN) =====================
 const I18N = {
 ru: {
+  hClassic:'Классическая прогностика: личный год и личный месяц',
+  pClassic:'Метод классической нумерологии, основанный на цикле из девяти лет. Личный год показывает общую тему, личный месяц – какой шаг к ней уместен сейчас. Год считается с 1 января.',
+  cYear:'Год прогноза',
+  cMonth:'Месяц прогноза',
+  calcClassic:'Рассчитать год и месяц',
+  pillYear:'Личный год',
+  pillMonth:'Личный месяц',
+  whatDo:'Что делать:',
+  trap:'Ловушка:',
+  cFormula:'Подсказка месяца',
+  cStrip:'Личные месяцы {y} года. Нажмите на месяц, чтобы прочитать о нём',
+  cMaster:'По пути в расчёте получилось мастер-число {n}. Считается, что такой год может принести необычные возможности, а ваши поступки окажутся заметнее, чем всегда.',
+  cNote:'Плохих чисел нет, а решения всегда принимаете вы. Прогноз не заменяет врача, юриста и финансового консультанта.',
+  errCYear:'Укажите год прогноза от 1900 до 2100.',
+  pdfHint:'Откроется окно печати: выберите «Сохранить как PDF». Прогнозы попадут в файл, если вы рассчитали их заранее.',
+  pdfInApp:'Здесь PDF может не сохраниться: калькулятор открыт внутри другого приложения. Откройте его в браузере (Chrome или Safari): меню ⋮ → «Открыть в браузере».',
   errTexts:'Не удалось загрузить тексты расшифровок. Проверьте интернет и попробуйте ещё раз.',
   htmlLang:'ru', title:'КАРМИОН — Калькулятор звезды', kicker:'Авторская нумерологическая система', brand:'Кармион',
   loginSub:'Вход в калькулятор звезды', email:'E-mail', password:'Пароль', login:'Войти', loggingIn:'Входим…', logout:'Выйти',
@@ -39,6 +55,22 @@ ru: {
   arcana:['Маг','Жрица','Императрица','Император','Иерофант','Влюблённые','Колесница','Справедливость','Отшельник','Колесо Фортуны','Сила','Повешенный','Смерть','Умеренность','Дьявол','Башня','Звезда','Луна','Солнце','Суд','Мир','Шут']
 },
 ua: {
+  hClassic:'Класична прогностика: особистий рік і особистий місяць',
+  pClassic:'Метод класичної нумерології, що ґрунтується на циклі з дев’яти років. Особистий рік показує загальну тему, особистий місяць – який крок до неї доречний зараз. Рік рахується з 1 січня.',
+  cYear:'Рік прогнозу',
+  cMonth:'Місяць прогнозу',
+  calcClassic:'Розрахувати рік і місяць',
+  pillYear:'Особистий рік',
+  pillMonth:'Особистий місяць',
+  whatDo:'Що робити:',
+  trap:'Пастка:',
+  cFormula:'Підказка місяця',
+  cStrip:'Особисті місяці {y} року. Натисніть на місяць, щоб прочитати про нього',
+  cMaster:'Дорогою в розрахунку вийшло майстер-число {n}. Вважається, що такий рік може принести незвичайні можливості, а ваші вчинки виявляться помітнішими, ніж завжди.',
+  cNote:'Поганих чисел немає, а рішення завжди ухвалюєте ви. Прогноз не замінює лікаря, юриста й фінансового консультанта.',
+  errCYear:'Вкажіть рік прогнозу від 1900 до 2100.',
+  pdfHint:'Відкриється вікно друку: оберіть «Зберегти як PDF». Прогнози потраплять у файл, якщо ви розрахували їх заздалегідь.',
+  pdfInApp:'Тут PDF може не зберегтися: калькулятор відкрито всередині іншого застосунку. Відкрийте його в браузері (Chrome або Safari): меню ⋮ → «Відкрити в браузері».',
   errTexts:'Не вдалося завантажити тексти розшифровок. Перевірте інтернет і спробуйте ще раз.',
   htmlLang:'uk', title:'КАРМІОН — Калькулятор зірки', kicker:'Авторська нумерологічна система', brand:'Карміон',
   loginSub:'Вхід до калькулятора зірки', email:'E-mail', password:'Пароль', login:'Увійти', loggingIn:'Входимо…', logout:'Вийти',
@@ -77,6 +109,22 @@ ua: {
   arcana:['Маг','Жриця','Імператриця','Імператор','Ієрофант','Закохані','Колісниця','Справедливість','Відлюдник','Колесо Фортуни','Сила','Повішений','Смерть','Поміркованість','Диявол','Вежа','Зірка','Місяць','Сонце','Суд','Світ','Блазень']
 },
 en: {
+  hClassic:'Classical Forecasting: the Personal Year and Month',
+  pClassic:'A method of classical numerology based on a cycle of nine years. The personal year shows the overall theme, and the personal month shows which step towards it is right at the moment. The year is counted from 1 January.',
+  cYear:'Forecast year',
+  cMonth:'Forecast month',
+  calcClassic:'Calculate year and month',
+  pillYear:'Personal year',
+  pillMonth:'Personal month',
+  whatDo:'What to do:',
+  trap:'The trap:',
+  cFormula:'Hint for the month',
+  cStrip:'Personal months of {y}. Tap a month to read about it',
+  cMaster:'The master number {n} came up along the way. It is believed that such a year may bring unusual opportunities, and that your actions will be more noticeable than usual.',
+  cNote:'There are no bad numbers, and the decisions are always yours. A forecast does not replace a doctor, a lawyer or a financial adviser.',
+  errCYear:'Enter a forecast year between 1900 and 2100.',
+  pdfHint:'A print window will open: choose “Save as PDF.” Forecasts are included if you have calculated them first.',
+  pdfInApp:'The PDF may not save here: the calculator is open inside another app. Open it in your browser (Chrome or Safari): menu ⋮ → “Open in browser.”',
   errTexts:'The interpretation texts could not be loaded. Check your connection and try again.',
   htmlLang:'en', title:'KARMION — Star of Karmion Calculator', kicker:'An original numerology system', brand:'Karmion',
   loginSub:'Sign in to the Star of Karmion calculator', email:'E-mail', password:'Password', login:'Sign in', loggingIn:'Signing in…', logout:'Sign out',
@@ -115,6 +163,9 @@ en: {
   arcana:['The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Justice','The Hermit','Wheel of Fortune','Strength','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World','The Fool']
 }};
 
+// Встроенные браузеры приложений обычно не умеют сохранять PDF.
+const IN_APP = /Telegram|Instagram|FBAN|FBAV|FB_IAB|Viber|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent) || !!window.TelegramWebviewProxy;
+
 let LANG = 'ru';
 (function(){
   let saved = null;
@@ -128,7 +179,8 @@ function applyLang(){
   document.documentElement.lang = T('htmlLang');
   document.title = T('title');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
-  document.querySelectorAll('#in-month option').forEach(o => { o.textContent = T('months')[o.value - 1]; });
+  document.querySelectorAll('#in-month option, #in-cmonth option').forEach(o => { o.textContent = T('months')[o.value - 1]; });
+  document.getElementById('pdf-hint').textContent = T(IN_APP ? 'pdfInApp' : 'pdfHint');
   document.querySelectorAll('.lang-switch button').forEach(b => {
     const on = b.dataset.lang === LANG;
     b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);

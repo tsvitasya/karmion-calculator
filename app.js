@@ -171,7 +171,7 @@ function formatBody(text){
   let html = String(text).replace(/###\s*([^\n]+)\n?/g, '<span class="luch-subhead">$1</span>');
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*\*/g, '');
-  html = html.replace(/\n\s*\n+/g, '<br><br>').replace(/(<\/span>)(<br>)+/g, '$1').replace(/\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  html = html.replace(/\n\s*—\s/g, '<br>— ').replace(/\n\s*\n+/g, '<br><br>').replace(/(<\/span>)(<br>)+/g, '$1').replace(/\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
   return html;
 }
 
@@ -255,6 +255,7 @@ function renderStar(vals){
 
 let lastCalc = null;
 let lastAge = null;
+let lastClassic = null;
 
 async function runCalculation(){
   if (!(await ensureTexts())) return;
@@ -269,6 +270,9 @@ async function runCalculation(){
 
   lastCalc = { day, month, year };
   lastAge = null;
+  lastClassic = null;
+  document.getElementById('classic-result').style.display = 'none';
+  document.getElementById('classic-error').textContent = '';
   renderResults(false);
 }
 
@@ -414,10 +418,62 @@ function rerender(){
   if (!lastCalc) return;
   renderResults(true);
   if (lastAge !== null) renderPrognosis();
+  if (lastClassic) renderClassic();
+}
+
+// ---- Классическая прогностика: личный год и личный месяц ----
+function calcPersonal(day, month, forYear){
+  const master = [];
+  const toDigit = (n) => { while (n > 9){ if (n === 11 || n === 22) master.push(n); n = digitSum(n); } return n; };
+  const birth = toDigit(digitSum(day) + digitSum(month));
+  const cal = toDigit(digitSum(forYear));
+  const year = toDigit(birth + cal);
+  const months = Array.from({length:12}, (_, i) => { let n = year + i + 1; while (n > 9) n = digitSum(n); return n; });
+  return { year, months, master: [...new Set(master)] };
+}
+
+function runClassic(){
+  if (!lastCalc) return;
+  const y = parseInt(document.getElementById('in-cyear').value, 10);
+  const err = document.getElementById('classic-error');
+  if (!y || y < 1900 || y > 2100){ err.textContent = T('errCYear'); return; }
+  err.textContent = '';
+  lastClassic = { y, m: parseInt(document.getElementById('in-cmonth').value, 10) };
+  renderClassic();
+  document.getElementById('classic-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function renderClassic(){
+  const { y, m } = lastClassic;
+  const r = calcPersonal(lastCalc.day, lastCalc.month, y);
+  const py = String(r.year), pm = String(r.months[m-1]);
+  const Y = D('classic', 'year', py), M = D('classic', 'month', pm);
+  const yearBody = `${Y.text}\n\n**${T('whatDo')}** ${Y.do}\n\n**${T('trap')}** ${Y.trap}` +
+    (r.master.length ? `\n\n${T('cMaster').replace('{n}', r.master.join(', '))}` : '');
+  const el = document.getElementById('classic-result');
+  el.innerHTML = `
+    <div class="classic-pair">
+      <div class="card"><div class="label">${T('pillYear')} · ${y}</div><div class="val">${py}</div><div class="sub">${Y.title}</div></div>
+      <div class="card"><div class="label">${T('pillMonth')} · ${monthName(m)}</div><div class="val">${pm}</div><div class="sub">${M.title}</div></div>
+    </div>
+    ${cardHTML({label:`${T('pillYear')} ${py}. ${Y.title}`, num:'', body:yearBody})}
+    <p class="strip-title">${T('cStrip').replace('{y}', y)}</p>
+    <div class="month-strip">${r.months.map((n,i) => `<button type="button" data-m="${i+1}" class="${i+1===m?'on':''}" aria-pressed="${i+1===m}">${monthName(i+1).slice(0,3)}<b>${n}</b></button>`).join('')}</div>
+    ${cardHTML({label:`${monthName(m)} ${y}: ${T('pillMonth').toLowerCase()} ${pm}. ${M.title}`, num:'', body:`${M.text}\n\n**${T('cFormula')}:** ${D('classic','act',pm)} + ${D('classic','area',py)}.`})}
+    <p class="empty-note">${T('cNote')}</p>`;
+  el.style.display = 'block';
+  el.querySelectorAll('.month-strip button').forEach(b => b.addEventListener('click', () => {
+    lastClassic.m = parseInt(b.dataset.m, 10);
+    document.getElementById('in-cmonth').value = lastClassic.m;
+    renderClassic();
+  }));
 }
 
 function downloadPDF(){
+  // Имя файла берётся из заголовка страницы. Секции без расчёта в PDF не попадают.
   document.title = `${T('pdfTitle')} ${document.getElementById('date-echo').textContent}`;
+  document.getElementById('classic-block').classList.toggle('block-empty', !lastClassic);
+  document.getElementById('prognosis-block').classList.toggle('block-empty', lastAge === null);
   window.print();
 }
 
@@ -425,5 +481,9 @@ document.addEventListener('DOMContentLoaded', () => {
   populateDayOptions();
   document.getElementById('btn-calc').addEventListener('click', runCalculation);
   document.getElementById('btn-prognosis').addEventListener('click', runPrognosis);
+  const now = new Date();
+  document.getElementById('in-cyear').value = now.getFullYear();
+  document.getElementById('in-cmonth').value = now.getMonth() + 1;
+  document.getElementById('btn-classic').addEventListener('click', runClassic);
   document.getElementById('btn-pdf').addEventListener('click', downloadPDF);
 });
