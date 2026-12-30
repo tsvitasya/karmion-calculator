@@ -219,7 +219,7 @@ function renderStar(vals){
   const iTop = innerPt(-90), iLeft = innerPt(210), iRight = innerPt(-30);
   const triInner = `${iTop[0]},${iTop[1]} ${iRight[0]},${iRight[1]} ${iLeft[0]},${iLeft[1]}`;
 
-  const side = LANG === 'ua' ? 62 : 44; // «ПРОМІНЬ» длиннее, чем «ЛУЧ»
+  const side = LANG === 'ua' ? 30 : 44, up = LANG === 'ua' ? 54 : 34; // «ПРОМІНЬ» длиннее, чем «ЛУЧ»
   svg.innerHTML = `
     <polygon points="${triUp}" class="star-line"/>
     <polygon points="${triDown}" class="star-line"/>
@@ -228,10 +228,10 @@ function renderStar(vals){
     <text x="${top[0]}" y="${top[1]-86}" text-anchor="middle" class="star-label">${T('ray')} 6</text>
 
     <text x="${upperLeft[0]-8}" y="${upperLeft[1]-10}" text-anchor="middle" class="star-num">${vals.luch4}</text>
-    <text x="${upperLeft[0]-side}" y="${upperLeft[1]-34}" text-anchor="middle" class="star-label">${T('ray')} 4</text>
+    <text x="${upperLeft[0]-side}" y="${upperLeft[1]-up}" text-anchor="middle" class="star-label">${T('ray')} 4</text>
 
     <text x="${upperRight[0]+8}" y="${upperRight[1]-10}" text-anchor="middle" class="star-num">${vals.luch5}</text>
-    <text x="${upperRight[0]+side}" y="${upperRight[1]-34}" text-anchor="middle" class="star-label">${T('ray')} 5</text>
+    <text x="${upperRight[0]+side}" y="${upperRight[1]-up}" text-anchor="middle" class="star-label">${T('ray')} 5</text>
 
     <text x="${lowerLeft[0]-8}" y="${lowerLeft[1]+30}" text-anchor="middle" class="star-num">${vals.luch1}</text>
     <text x="${lowerLeft[0]-side}" y="${lowerLeft[1]+52}" text-anchor="middle" class="star-label">${T('ray')} 1</text>
