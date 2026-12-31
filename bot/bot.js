@@ -12,8 +12,8 @@ const AUTHOR = 'Tasya_tsvir';
 const S = {
   ru: {
     hello: '✨ <b>Кармион – звезда вашей судьбы</b>\n\nНапишите дату рождения, и я построю вашу звезду и покажу часть расшифровки <b>бесплатно</b>.\n\nСначала выберите язык:',
-    ask: '📅 Напишите дату рождения цифрами: день, месяц, год.\n\nНапример: 26.04.1984',
-    bad: '🙂 Не получилось разобрать дату. Напишите её цифрами: день, месяц, год.\n\nНапример: 26.04.1984',
+    ask: '📅 Напишите дату рождения цифрами: день, месяц, год.\n\nНапример: 14.03.1990',
+    bad: '🙂 Не получилось разобрать дату. Напишите её цифрами: день, месяц, год.\n\nНапример: 14.03.1990',
     star: 'Ваша звезда «Кармион»', free: 'Бесплатная часть', more: 'Что ещё скрыто в вашей звезде',
     locked: 'открывается в полной расшифровке',
     full: 'В полной расшифровке – все шесть Лучей целиком, родовая задача, СЖ и ОПВ, связки чисел и два вида прогностики. Её можно сохранить в PDF.',
@@ -26,8 +26,8 @@ const S = {
   },
   ua: {
     hello: '✨ <b>Карміон – зірка вашої долі</b>\n\nНапишіть дату народження, і я побудую вашу зірку та покажу частину розшифровки <b>безкоштовно</b>.\n\nСпочатку оберіть мову:',
-    ask: '📅 Напишіть дату народження цифрами: день, місяць, рік.\n\nНаприклад: 26.04.1984',
-    bad: '🙂 Не вдалося розібрати дату. Напишіть її цифрами: день, місяць, рік.\n\nНаприклад: 26.04.1984',
+    ask: '📅 Напишіть дату народження цифрами: день, місяць, рік.\n\nНаприклад: 14.03.1990',
+    bad: '🙂 Не вдалося розібрати дату. Напишіть її цифрами: день, місяць, рік.\n\nНаприклад: 14.03.1990',
     star: 'Ваша зірка «Карміон»', free: 'Безкоштовна частина', more: 'Що ще приховано у вашій зірці',
     locked: 'відкривається в повній розшифровці',
     full: 'У повній розшифровці – усі шість Променів повністю, Місяць втілення, ЖЖ і ПМВ, зв’язки чисел і два види прогностики. Її можна зберегти в PDF.',
@@ -40,8 +40,8 @@ const S = {
   },
   en: {
     hello: '✨ <b>Karmion – your star of destiny</b>\n\nSend me a birth date, and I will build your star and show part of the reading <b>for free</b>.\n\nFirst, choose a language:',
-    ask: '📅 Send a birth date in numbers: day, month, year.\n\nFor example: 26.04.1984',
-    bad: '🙂 I could not read that date. Please write it in numbers: day, month, year.\n\nFor example: 26.04.1984 (26 April)',
+    ask: '📅 Send a birth date in numbers: day, month, year.\n\nFor example: 14.03.1990',
+    bad: '🙂 I could not read that date. Please write it in numbers: day, month, year.\n\nFor example: 14.03.1990 (14 March)',
     star: 'Your Star of Karmion', free: 'Free part', more: 'What else is hidden in your star',
     locked: 'opens in the full reading',
     full: 'The full reading includes all six Rays, the Month of Incarnation, RPI and MPI, the number combinations and two kinds of forecast. You can save it as a PDF.',
@@ -176,7 +176,7 @@ async function tg(method, body) {
 const say = (chat_id, text, extra = {}) => tg('sendMessage', { chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
 const langRow = (f) => [['Русский', 'ru'], ['Українська', 'ua'], ['English', 'en']].map(([t, l]) => ({ text: t, callback_data: f(l) }));
 const guess = (u) => { const c = String(u?.language_code || '').slice(0, 2); return c === 'uk' ? 'ua' : ['ru', 'be', 'kk'].includes(c) ? 'ru' : c === 'en' ? 'en' : 'ua'; };
-const ask = (chat, l, key = 'ask') => say(chat, S[l][key], { reply_markup: { force_reply: true, input_field_placeholder: '26.04.1984' } });
+const ask = (chat, l, key = 'ask') => say(chat, S[l][key], { reply_markup: { force_reply: true, input_field_placeholder: '14.03.1990' } });
 const langOfPrompt = (t) => t && LANGS.find((l) => t === S[l].ask || t === S[l].bad);
 
 export async function sendReading(chat, l, date) {
