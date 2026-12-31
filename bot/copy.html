@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Код бота Кармион</title>
+<style>body{font:20px/1.5 sans-serif;margin:0;padding:24px;background:#1B0E14;color:#f3e9d8;text-align:center}button{font:700 24px sans-serif;width:100%;max-width:520px;padding:26px 12px;border:0;border-radius:14px;background:#C9A25A;color:#1B0E14}#s{min-height:60px;margin:20px 0;font-weight:700}textarea{width:100%;max-width:700px;height:220px;box-sizing:border-box;font:12px monospace}</style></head><body>
+<h1>Код бота</h1><button id="b" disabled>Загружаю…</button><p id="s"></p><textarea id="t" readonly aria-label="Код бота"></textarea>
+<script>
+const b=document.getElementById('b'),s=document.getElementById('s'),t=document.getElementById('t');
+fetch('bot.js?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{t.value='// @ts-nocheck\n'+x;b.disabled=false;b.textContent='Скопировать код'}).catch(()=>{b.textContent='Не загрузилось, обновите страницу'});
+b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();ok=document.execCommand('copy')}
+s.textContent=ok?'✅ Скопировано! Вернитесь в Supabase и вставьте.':'Не вышло. Нажмите на текст ниже, «Выделить всё», «Копировать».'};
+</script></body></html>
